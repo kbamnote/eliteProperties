@@ -1,34 +1,43 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react'
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
+import LandingPage from './components/landingPage/LandingPage'
+import OurStoryPage from './components/ourStory/OurStoryPage'
+import OurImpactPage from './components/ourImpact/OurImpactPage'
+import OurProjectsPage from './components/ourProjects/OurProjectsPage'
+import PropertiesPage from './components/properties/PropertiesPage'
+import EnquirePage from './components/enquirePage/EnquirePage'
+import Footer from './components/common/Footer'
+import Header from './components/common/Header'
 
-function App() {
-  const [count, setCount] = useState(0)
 
+// Scroll to top component
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
+const App = () => {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <Router>
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <ScrollToTop />
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/our-story" element={<OurStoryPage />} />
+          <Route path="/our-impact" element={<OurImpactPage />} />
+          <Route path="/our-projects" element={<OurProjectsPage />} />
+          <Route path="/properties" element={<PropertiesPage />} />
+          <Route path="/enquire" element={<EnquirePage />} />
+        </Routes>
+        <Footer />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    </Router>
   )
 }
 
