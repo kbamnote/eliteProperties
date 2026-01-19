@@ -4,6 +4,7 @@ import CategoriesSection from './CategoriesSection'
 import AgentsSection from './AgentsSection'
 import FeaturedListings from './FeaturedListings'
 import QualitySection from './QualitySection'
+import PlotSelectionContainer from './plotSelection/PlotSelectionContainer'
     
 
 const LandingPage = () => {
@@ -13,6 +14,7 @@ const LandingPage = () => {
    <CategoriesSection/>
    <AgentsSection/>
    <FeaturedListings/>
+   <PlotSelectionContainer/>
    <QualitySection/>
    </>
   )
